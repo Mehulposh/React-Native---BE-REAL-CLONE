@@ -1,9 +1,12 @@
 import { Tabs, Redirect } from "expo-router";
 import {Ionicons} from '@expo/vector-icons'
+import { useAuth } from "@/context/AtuhContext";
 export default function TabsLayout() {
-  let isAuth = false
+  const {user , isLoading} = useAuth()
 
-  if(!isAuth){
+  if(isLoading) return null
+
+  if(!user){
     return <Redirect href={"/(auth)/login" as any}/>;
   }
   return(
