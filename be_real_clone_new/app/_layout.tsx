@@ -1,13 +1,16 @@
-import { Stack , Redirect} from "expo-router";
+import { AuthProvider } from "@/context/AtuhContext";
+import { Stack } from "expo-router";
 
 export default function RootLayout() {
 
   return(
-    <Stack screenOptions={{
+    <AuthProvider>
+      <Stack screenOptions={{
         headerShown:false
-    }}>
-      <Stack.Screen name="(tabs)"  />
-      <Stack.Screen name="(auth)"  />
-    </Stack>
+      }}>
+        <Stack.Screen name="(tabs)"  />
+        <Stack.Screen name="(auth)"  />
+      </Stack>
+    </AuthProvider>
   );
 }
